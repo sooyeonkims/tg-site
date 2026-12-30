@@ -40,6 +40,7 @@ def head(title, desc, path, ld, ogtype='article', noindex=False):
 <meta property="og:image" content="{BASE}/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="교통사고 합의금, 서명하기 전에 30초만 확인하세요">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE}/images/og.png">
 {v}<meta name="theme-color" content="#2c2e31">
