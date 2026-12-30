@@ -51,7 +51,7 @@ def head(title, desc, path, ld, ogtype='article', noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA}");document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a[data-cta],a[href*='hello-dm.kr']");if(!a)return;gtag("event",a.href.indexOf("hello-dm.kr")>-1?"affiliate_click":"cta_click",{{cta:a.getAttribute("data-cta")||"link",page:location.pathname}})}});</script>
 </head>
@@ -143,7 +143,7 @@ def footer():
 <footer class="ftr"><div class="wrap"><nav aria-label="사이트 안내"><a href="/">홈</a><a href="/about/">사이트 소개</a>{links}</nav>
 <p style="margin:0">이 사이트는 법무법인이 아닌 개인이 운영하는 정보 사이트이며, 이 페이지의 내용은 법률 자문이 아닌 일반 정보입니다. 상담은 링크로 연결되는 법무법인 윤중에서 진행합니다. 상담 신청 링크는 헬로우드림 제휴(유료광고) 링크입니다.</p></div></footer>
 <div class="sticky"><p>서명 전, 내 상황이 상담 대상인지 30초면 알 수 있어요</p><a href="#chk" data-cta="sticky">30초 체크</a></div>
-<script src="/assets/check.js?v=3" defer></script>
+<script src="/assets/check.js?v=4" defer></script>
 </body></html>
 '''
 

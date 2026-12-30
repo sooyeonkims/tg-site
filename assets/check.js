@@ -67,5 +67,4 @@ document.addEventListener('click',function(e){
  if(it){var i=it.getAttribute('data-i');st.on[i]=!st.on[i];it.setAttribute('aria-pressed',st.on[i]?'true':'false');it.querySelector('.bx').textContent=st.on[i]?'✓':'';ga('item_toggle',{item:IT[i]});tally();render();return}
 });
 render();tally();
-try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});$$('.box,.flow,.sign,.prose h2').forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('rv');io.observe(el)}})}}catch(e){}
 })();
