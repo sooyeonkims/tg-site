@@ -3,4 +3,4 @@ Allow: /
 
 Sitemap: https://xn--299a8h5so01dbuhz8px8f.kr/sitemap.xml
 
-#DaumWebMasterTool:742d8134c404336474c08efb16486345f4f9f1c344804aca1596ee317a484c24:rLrYyw4MxGhimmzPahYVGQ==
+#DaumWebMasterTool:a973694535a6179917506ecebe1d886e9eee274b6bc89840fd7dddc654f70af6:rLrYyw4MxGhimmzPahYVGQ==
