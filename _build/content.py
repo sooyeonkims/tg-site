@@ -2,7 +2,7 @@
 # 페이지 내용. 금지어: 전문 최고 최대 무료 후기 승소 보장 가장 피해 사기 부작용 할인 이벤트 환불 수임료 무조건 100% 저렴 성공사례
 # 합의금 금액(숫자+만 원)은 절대 쓰지 않는다 (윤중 규정 13번).
 
-VERIFY_META = []
+VERIFY_META = [('naver-site-verification','5e1efbb18e81e56390dc371573b6934e41f31e57'), ('google-site-verification','Zn4xLMP-U5550BaQE5sU9yoSKf8-bWZ6ukjbsbOgmn4')]
 
 MAIN = {
  'title': '교통사고 합의금, 보험사 제안 받았다면 — 서명 전 30초 체크',
