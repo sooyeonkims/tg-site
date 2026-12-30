@@ -205,3 +205,25 @@ html{scroll-behavior:smooth}
 @keyframes shine{0%{transform:translateX(0) skewX(-20deg)}40%,100%{transform:translateX(560%) skewX(-20deg)}}
 @media (max-width:860px){.lane{right:-100px;animation-duration:1.6s}@keyframes roll{to{transform:translateX(-100px)}}}
 @media (prefers-reduced-motion:reduce){.lane,.dot,.sms,.res.pop,.go:after{animation:none!important}.chip,.it,.btn-y,.go,.sign{transition:none}}
+/* motion 2: 박스 */
+.tape{background-size:45.25px 45.25px;animation:tape 1.6s linear infinite}
+@keyframes tape{to{background-position:45.25px 0}}
+.box,.flow,.sign{transition:transform .2s ease-out,box-shadow .2s ease-out}
+@media (hover:hover){
+ .box:hover,.flow:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(35,38,42,.12)}
+ .sign:hover{transform:translateY(-3px)}
+ .sign:hover i{transform:translateX(4px)}
+ .it:hover .bx{transform:scale(1.08)}
+}
+.sign i,.it .bx{display:inline-block;transition:transform .2s ease-out}
+.it[aria-pressed="true"] .bx{animation:tick .25s ease-out}
+@keyframes tick{40%{transform:scale(1.25)}}
+.chip[aria-pressed="true"]{animation:tick .22s ease-out}
+.tally.pop{animation:pop .25s ease-out}
+.rv.in{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(22px)}}
+.signs .sign.in:nth-child(2){animation-delay:.06s}.signs .sign.in:nth-child(3){animation-delay:.12s}.signs .sign.in:nth-child(4){animation-delay:.18s}.signs .sign.in:nth-child(5){animation-delay:.24s}.signs .sign.in:nth-child(6){animation-delay:.3s}
+.btn-y:after{content:'';display:inline-block}
+.hero .btn-y,.ahero .btn-y{animation:nudge 2.4s ease-in-out 1.2s infinite}
+@keyframes nudge{0%,80%,100%{transform:translateY(0)}88%{transform:translateY(3px)}94%{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.tape,.rv.in,.it[aria-pressed="true"] .bx,.chip[aria-pressed="true"],.tally.pop,.hero .btn-y,.ahero .btn-y{animation:none!important}.box,.flow,.sign,.sign i,.it .bx{transition:none}}

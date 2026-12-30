@@ -58,7 +58,7 @@ function render(){
 function tally(){
  var t=$('#tally');if(!t)return;var n=nOn(),L=IT.length,up=t.getAttribute('data-dir')||'↓';
  var m=n===0?'제안서를 펴고, 적혀 있는 항목을 눌러 보세요.':n===L?'6개 항목이 다 있네요. 각 항목이 내 상황에 맞게 계산됐는지는 상담에서 확인할 수 있어요.':'제안서에서 못 찾은 항목 '+(L-n)+'개. 내 사고에 해당하는데 빠졌다면 상담에서 이유를 확인해 보세요.';
- t.innerHTML=esc(m)+' <a href="#chk" data-cta="tally">30초 체크 '+up+'</a>';
+ t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');t.innerHTML=esc(m)+' <a href="#chk" data-cta="tally">30초 체크 '+up+'</a>';
 }
 document.addEventListener('click',function(e){
  var c=e.target.closest&&e.target.closest('.chip[data-q]');
@@ -67,4 +67,5 @@ document.addEventListener('click',function(e){
  if(it){var i=it.getAttribute('data-i');st.on[i]=!st.on[i];it.setAttribute('aria-pressed',st.on[i]?'true':'false');it.querySelector('.bx').textContent=st.on[i]?'✓':'';ga('item_toggle',{item:IT[i]});tally();render();return}
 });
 render();tally();
+try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});$$('.box,.flow,.sign,.prose h2').forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('rv');io.observe(el)}})}}catch(e){}
 })();
