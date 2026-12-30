@@ -1,0 +1,28 @@
+# main 에 올라오면(클라우드플레어가 자동 배포) 바뀐 페이지를 빙·네이버(IndexNow)에 알린다.
+name: indexnow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: 배포 기다리기
+        run: sleep 90
+      - name: 바뀐 페이지 IndexNow 알림
+        continue-on-error: true
+        run: |
+          HOST=xn--299a8h5so01dbuhz8px8f.kr
+          KEY=$(ls *.txt | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
+          [ -z "$KEY" ] && exit 0
+          URLS=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -E '(^|/)index\.html$' | sed -E 's#index\.html$##' | sed "s#^#https://$HOST/#" | head -100)
+          [ -z "$URLS" ] && URLS="https://$HOST/"
+          LIST=$(echo "$URLS" | sed 's/.*/"&"/' | paste -sd, -)
+          BODY="{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":[$LIST]}"
+          for EP in https://api.indexnow.org/indexnow https://searchadvisor.naver.com/indexnow; do
+            curl -s -o /dev/null -w "$EP %{http_code}\n" -H 'Content-Type: application/json; charset=utf-8' -d "$BODY" $EP
+          done
