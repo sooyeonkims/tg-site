@@ -189,3 +189,19 @@ h2{margin:0;font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.03em
 @media (min-width:861px){.it span.s{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
+/* motion: 도로 느낌 하나 + 작은 반응만 */
+.lane{right:-200px;will-change:transform;animation:roll 2.6s linear infinite}
+@keyframes roll{to{transform:translateX(-200px)}}
+.dot{animation:rec 1.2s steps(2,start) infinite}
+@keyframes rec{to{opacity:.25}}
+.sms{animation:smsin .45s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes smsin{from{transform:translateY(14px);opacity:.01}}
+.chip,.it,.btn-y,.go,.sign{transition:transform .15s ease-out,background-color .15s ease-out}
+.chip:active,.it:active,.btn-y:active,.go:active,.sign:active{transform:scale(.97)}
+.res.pop{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.98)}}
+.go{position:relative;overflow:hidden}
+.go:after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,198,26,.35),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out 1s infinite}
+@keyframes shine{0%{transform:translateX(0) skewX(-20deg)}40%,100%{transform:translateX(560%) skewX(-20deg)}}
+@media (max-width:860px){.lane{right:-100px;animation-duration:1.6s}@keyframes roll{to{transform:translateX(-100px)}}}
+@media (prefers-reduced-motion:reduce){.lane,.dot,.sms,.res.pop,.go:after{animation:none!important}.chip,.it,.btn-y,.go,.sign{transition:none}}

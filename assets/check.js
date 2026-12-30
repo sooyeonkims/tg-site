@@ -51,7 +51,7 @@ function render(){
   h+='<p class="n2">번호를 확인하고 한 번만 신청해 주세요. 최근 다른 곳에 같은 상담을 신청했다면 어려울 수 있어요. 가족이 신청하면 신청한 분이, 미성년자는 보호자가 신청하고 전화를 받아 주세요. 지금 해외에 있다면 상담이 어려울 수 있어요. 이 사이트는 개인정보를 받지 않아요.</p>';
   if(next.length){h+='<div class="more"><p>신청 전에 더 보고 싶다면</p>';next.forEach(function(p){h+='<a href="'+p[0]+'" data-cta="more">'+esc(p[1])+' <span aria-hidden="true">→</span></a>'});h+='</div>'}
  }
- box.innerHTML=h;
+ var prev=box.getAttribute('data-k'),key=kind+msg;box.innerHTML=h;if(prev!==null&&prev!==key){box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}box.setAttribute('data-k',key);
  if(all&&!st._sent){st._sent=1;ga('check_result',{result:kind,page:location.pathname})}
  if(!all)st._sent=0;
 }
