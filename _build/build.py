@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = 'xn--299a8h5so01dbuhz8px8f.kr'
 BASE = 'https://' + HOST
 NAME = '교통사고합의금'
-GA = os.environ.get('GA_ID', 'G-TGPLACEHOLDER')
+GA = os.environ.get('GA_ID', 'G-4P7QL0FDZ0')
 GO = 'http://hello-dm.kr/marketing/go.php?aid=a250120bH00512204Y'
 TODAY = datetime.date(2026, 12, 30).isoformat()
 VERIFY = []  # (name, content) 메타 인증 태그
