@@ -8,7 +8,10 @@ var PAGES={
  huyu:['/huyujanghae/','후유장해 진단서 받기 전에'],
  habui:['/habuiseo/','합의서에 서명하기 전에'],
  gwasil:['/gwasil/','과실비율에 동의하기 전에'],
- jeop:['/jeopchok/','경미한 사고·접촉사고 합의금']
+ jeop:['/jeopchok/','경미한 사고·접촉사고 합의금'],
+ tongwon:['/tongwon/','통원 치료 중이라면: 합의 전 확인'],
+ wija:['/wijaryo/','위자료는 어떻게 정해질까'],
+ gigan:['/gigan/','합의는 언제 해야 할까: 진짜 기한']
 };
 function ga(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
 function $(s,r){return (r||document).querySelector(s)}
@@ -38,6 +41,8 @@ function render(){
   if(s.q1==='c'||s.q1==='a')add('habui');
   if(s.q3==='a')add('ipwon');
   if(s.q3==='a'||s.q2==='a')add('huyu');
+  if(s.q3==='b'&&s.q2==='a')add('tongwon');
+  if(s.q1==='a')add('gigan');
   add('hyueop');add('gwasil');
  }
  var h='<p class="res-h"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2 L32 28 L2 28 Z" fill="#ffc61a" stroke="#23262a" stroke-width="3" stroke-linejoin="round"/><path d="M17 11 L17 19" stroke="#23262a" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="23.5" r="1.8" fill="#23262a"/></svg>체크 결과</p>';
@@ -45,6 +50,7 @@ function render(){
  if(!(s.q1||s.q2||s.q3||s.q4))h+='<p class="res-e">고르면 상담 대상인지, 확인할 것, 신청 버튼이 여기에 나와요.</p>';
  tips.forEach(function(t){h+='<p class="tip"><b>'+esc(t[0])+'</b> '+esc(t[1])+'</p>'});
  if(show){
+  h+='<p class="n1">상담 대상: 교통사고로 다친 본인(또는 가족이 대신 신청) · 보험사와 합의 전이거나 진행 중 · 다른 로펌에 맡기지 않은 분. 차 수리비만의 문제, 가해자 형사합의는 대상이 아니에요.</p>';
   h+='<a class="go" href="'+GO+'" target="_blank" rel="sponsored noopener" data-cta="chk-'+esc(document.body.getAttribute('data-p')||'main')+'">'+(s.q1==='c'?'내 상황 상담 신청하기 →':'서명 전에 상담 신청하기 →')+'</a>';
   h+='<p class="n1">신청하면 법무법인 윤중에서 전화가 와요. <b>모르는 번호여도 꼭 받아 주세요.</b> 이 전화를 받아야 상담이 이어지고, 맡길지는 상담 뒤에 직접 정하면 돼요.</p>';
   h+='<p class="n1">버튼을 누르면 윤중 신청 페이지가 열려요. 조금 내리면 나오는 상담내용 칸에 <b>사고 날짜 · 진단 주수 · 보험사 제안 여부</b>를 한 줄 적어 주세요.</p>';
